@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR CUTS Studio — The Anatomy of a Cut</title>
+<meta name="description" content="NOIR CUTS Studio, Lagos. A barbering house that treats every haircut as a precision drawing — engineered fades, straight-razor shaves, and a studio built for stillness.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#0A0A0C',
+          paper: '#F3F2EE',
+          graphite: '#6E7178',
+          blue: '#2F5DFF',
+        },
+        fontFamily: {
+          display: ['Archivo', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['"Space Mono"', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-ink text-paper font-body antialiased">
+
+<!-- loader -->
+<div id="loader">
+  <div class="loader-mark">
+    <span class="loader-cross"></span>
+  </div>
+  <p class="loader-label">NOIR CUTS — LOADING SPEC</p>
+</div>
+
+<!-- custom cursor (desktop only, added via JS) -->
+<div id="cursor-dot" class="cursor-dot"></div>
+
+<!-- ================= NAV ================= -->
+<header id="site-nav" class="fixed top-0 left-0 w-full z-40">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12 h-[76px] flex items-center justify-between">
+    <a href="#opening" class="flex items-baseline gap-2">
+      <span class="font-display font-extrabold text-lg tracking-tight">NOIR CUTS</span>
+      <span class="hidden sm:inline font-mono text-[10px] text-graphite tracking-widest">/ STUDIO</span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-8 font-mono text-[11px] tracking-widest text-graphite">
+      <a href="#philosophy" class="idx-link"><span class="text-blue">01</span> PHILOSOPHY</a>
+      <a href="#anatomy" class="idx-link"><span class="text-blue">02</span> ANATOMY</a>
+      <a href="#craftsmen" class="idx-link"><span class="text-blue">03</span> CRAFTSMEN</a>
+      <a href="#studio" class="idx-link"><span class="text-blue">04</span> STUDIO</a>
+      <a href="#looks" class="idx-link"><span class="text-blue">05</span> LOOKS</a>
+      <a href="#spec-sheet" class="idx-link"><span class="text-blue">06</span> SPEC SHEET</a>
+    </nav>
+
+    <a href="#book" class="nav-book-btn">
+      <span>Book the Chair</span>
+    </a>
+
+    <button id="menu-toggle" aria-label="Open menu" aria-expanded="false" class="lg:hidden w-9 h-9 flex flex-col justify-center items-end gap-1.5">
+      <span class="block w-6 h-px bg-paper burger-line"></span>
+      <span class="block w-6 h-px bg-paper burger-line"></span>
+      <span class="block w-3 h-px bg-blue burger-line"></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="lg:hidden max-h-0 overflow-hidden bg-ink border-t border-paper/10">
+    <nav class="flex flex-col px-6 py-6 gap-1 font-mono text-xs tracking-widest text-graphite">
+      <a href="#philosophy" class="mobile-idx-link"><span class="text-blue">01</span> PHILOSOPHY</a>
+      <a href="#anatomy" class="mobile-idx-link"><span class="text-blue">02</span> ANATOMY</a>
+      <a href="#craftsmen" class="mobile-idx-link"><span class="text-blue">03</span> CRAFTSMEN</a>
+      <a href="#studio" class="mobile-idx-link"><span class="text-blue">04</span> STUDIO</a>
+      <a href="#looks" class="mobile-idx-link"><span class="text-blue">05</span> LOOKS</a>
+      <a href="#spec-sheet" class="mobile-idx-link"><span class="text-blue">06</span> SPEC SHEET</a>
+      <a href="#book" class="mt-4 inline-flex justify-center bg-paper text-ink px-6 py-3 font-body font-semibold text-sm tracking-normal normal-case">Book the Chair</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= 00 — OPENING ================= -->
+<section id="opening" class="relative min-h-[100svh] flex flex-col justify-between overflow-hidden border-b border-paper/10">
+  <div class="blueprint-grid"></div>
+
+  <div class="relative z-10 max-w-[1600px] mx-auto w-full px-6 lg:px-12 pt-[110px] flex items-center justify-between font-mono text-[10px] tracking-[0.2em] text-graphite">
+    <span>LAT 6.4531° N — LON 3.3958° E</span>
+    <span class="hidden sm:inline">FIG. 00 / OPENING</span>
+    <span>EST. 2016</span>
+  </div>
+
+  <div class="relative z-10 max-w-[1600px] mx-auto w-full px-6 lg:px-12">
+    <h1 class="opening-title">
+      <span class="block overflow-hidden"><span class="title-line">PRECISION</span></span>
+      <span class="block overflow-hidden"><span class="title-line" style="animation-delay:.12s">IS THE</span></span>
+      <span class="block overflow-hidden"><span class="title-line title-outline" style="animation-delay:.24s">STYLE.</span></span>
+    </h1>
+  </div>
+
+  <div class="relative z-10 max-w-[1600px] mx-auto w-full px-6 lg:px-12 pb-14 grid lg:grid-cols-12 gap-6 items-end">
+    <p class="lg:col-span-5 reveal font-body text-graphite text-base leading-relaxed">
+      NOIR CUTS Studio is a barbering house in Lagos built on a single conviction: a haircut is a technical drawing, executed on a living head. We measure before we cut.
+    </p>
+    <div class="lg:col-span-4 reveal font-mono text-xs text-graphite">
+      <p>SCROLL TO BEGIN</p>
+    </div>
+    <div class="lg:col-span-3 flex lg:justify-end reveal">
+      <a href="#book" class="btn-primary">Book the Chair</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span class="scroll-cue-line"></span>
+  </div>
+</section>
+
+<!-- ================= 01 — PHILOSOPHY ================= -->
+<section id="philosophy" class="relative bg-paper text-ink section-pad overflow-hidden">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+
+    <div class="flex items-center gap-4 mb-16 reveal">
+      <span class="fig-tag">FIG. 01</span>
+      <span class="fig-rule"></span>
+      <span class="font-mono text-[11px] tracking-[0.25em] text-graphite">PHILOSOPHY</span>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-6 items-start">
+      <div class="lg:col-span-7 reveal">
+        <p class="statement-text">
+          We don't sell haircuts.<br>
+          We sell <span class="text-blue">tolerances</span> —<br>
+          the difference between<br>
+          almost right and <em>exact</em>.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 lg:pl-8 reveal">
+        <p class="font-body text-[15px] leading-relaxed text-ink/80 max-w-md">
+          Every barber at NOIR trains for a minimum of three years before touching a paying client — first on mannequins, then on each other, then on the floor. Nothing about the process is improvised.
+        </p>
+        <p class="font-body text-[15px] leading-relaxed text-ink/80 max-w-md mt-5">
+          A fade is a gradient with a formula. A beard line follows the jaw, not a template. We treat the chair the way an atelier treats a pattern: repeatable, exact, yours.
+        </p>
+
+        <div class="mt-10 grid grid-cols-2 gap-6 font-mono text-xs">
+          <div class="spec-mini">
+            <span class="spec-mini-num">03 YRS</span>
+            <span class="spec-mini-label">Minimum apprenticeship</span>
+          </div>
+          <div class="spec-mini">
+            <span class="spec-mini-num">±0.5MM</span>
+            <span class="spec-mini-label">Fade tolerance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 — ANATOMY OF A CUT ================= -->
+<section id="anatomy" class="relative bg-ink section-pad overflow-hidden border-y border-paper/10">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-14 reveal">
+      <div>
+        <div class="flex items-center gap-4 mb-6">
+          <span class="fig-tag">FIG. 02</span>
+          <span class="fig-rule"></span>
+          <span class="font-mono text-[11px] tracking-[0.25em] text-graphite">ANATOMY OF A CUT</span>
+        </div>
+        <h2 class="section-title">Six Procedures.<br>One Standard.</h2>
+      </div>
+      <p class="font-mono text-[11px] text-graphite max-w-xs">
+        SCROLL HORIZONTAL — 06 ENTRIES INDEXED BY PROCEDURE, TOOL, AND TOLERANCE.
+      </p>
+    </div>
+  </div>
+
+  <div class="relative reveal">
+    <div id="anatomy-track" class="anatomy-track">
+
+      <article class="anatomy-card">
+        <span class="anatomy-ghost">01</span>
+        <h3 class="anatomy-title">Classic Haircut</h3>
+        <p class="anatomy-desc">A structured, face-mapped cut finished with hot-steam styling. The reference point for every other service.</p>
+        <dl class="anatomy-spec">
+          <div><dt>TOOL</dt><dd>Shears / #2 Guard</dd></div>
+          <div><dt>DURATION</dt><dd>35 MIN</dd></div>
+          <div><dt>TOLERANCE</dt><dd>±1MM</dd></div>
+        </dl>
+      </article>
+
+      <article class="anatomy-card">
+        <span class="anatomy-ghost">02</span>
+        <h3 class="anatomy-title">Beard Sculpting</h3>
+        <p class="anatomy-desc">Line-up and contour work mapped to jaw geometry — never a stock shape pulled from a chart.</p>
+        <dl class="anatomy-spec">
+          <div><dt>TOOL</dt><dd>Straight Razor</dd></div>
+          <div><dt>DURATION</dt><dd>25 MIN</dd></div>
+          <div><dt>TOLERANCE</dt><dd>±0.5MM</dd></div>
+        </dl>
+      </article>
+
+      <article class="anatomy-card">
+        <span class="anatomy-ghost">03</span>
+        <h3 class="anatomy-title">Hot Towel Shave</h3>
+        <p class="anatomy-desc">Steamed towels open the pore before a single pass of the blade. The old ritual, unshortened.</p>
+        <dl class="anatomy-spec">
+          <div><dt>TOOL</dt><dd>Cut-throat Blade</dd></div>
+          <div><dt>DURATION</dt><dd>40 MIN</dd></div>
+          <div><dt>TOLERANCE</dt><dd>Zero drag</dd></div>
+        </dl>
+      </article>
+
+      <article class="anatomy-card">
+        <span class="anatomy-ghost">04</span>
+        <h3 class="anatomy-title">Hair Styling</h3>
+        <p class="anatomy-desc">Product matched to hair type and the day ahead — boardroom-sharp or deliberately undone.</p>
+        <dl class="anatomy-spec">
+          <div><dt>TOOL</dt><dd>Matte Clay / Pomade</dd></div>
+          <div><dt>DURATION</dt><dd>15 MIN</dd></div>
+          <div><dt>TOLERANCE</dt><dd>Hold: 12HR</dd></div>
+        </dl>
+      </article>
+
+      <article class="anatomy-card">
+        <span class="anatomy-ghost">05</span>
+        <h3 class="anatomy-title">Premium Fade</h3>
+        <p class="anatomy-desc">Zero-to-full gradient, hand-blended in six passes so the line holds its shape for weeks.</p>
+        <dl class="anatomy-spec">
+          <div><dt>TOOL</dt><dd>Clipper / 6 Guards</dd></div>
+          <div><dt>DURATION</dt><dd>45 MIN</dd></div>
+          <div><dt>TOLERANCE</dt><dd>±0.5MM</dd></div>
+        </dl>
+      </article>
+
+      <article class="anatomy-card is-highlight">
+        <span class="anatomy-ghost text-blue/30">06</span>
+        <h3 class="anatomy-title text-paper">Royal Grooming Package</h3>
+        <p class="anatomy-desc">Cut, shave, beard work and styling in one seated session — the complete specification.</p>
+        <dl class="anatomy-spec">
+          <div><dt>TOOL</dt><dd>Full Kit</dd></div>
+          <div><dt>DURATION</dt><dd>90 MIN</dd></div>
+          <div><dt>TOLERANCE</dt><dd>Studio Max</dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 — MEET THE CRAFTSMEN ================= -->
+<section id="craftsmen" class="relative bg-paper text-ink section-pad overflow-hidden">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+    <div class="flex items-center gap-4 mb-16 reveal">
+      <span class="fig-tag is-dark">FIG. 03</span>
+      <span class="fig-rule is-dark"></span>
+      <span class="font-mono text-[11px] tracking-[0.25em] text-graphite">MEET THE CRAFTSMEN</span>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-x-6 gap-y-16">
+
+      <div class="craftsman reveal lg:mt-0">
+        <div class="craftsman-frame cursor-target" data-fig="C.01">
+          <img src="https://images.unsplash.com/photo-1686671805337-7d8aa64b965f?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Portrait of a NOIR CUTS barber at work" class="grayscale-img">
+          <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+          <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+        </div>
+        <h3 class="craftsman-name">Tunde Bakare</h3>
+        <p class="craftsman-role">Founder — Fade Specialist</p>
+        <p class="font-mono text-[11px] text-graphite mt-2">11 YRS ON THE FLOOR</p>
+      </div>
+
+      <div class="craftsman reveal lg:mt-16">
+        <div class="craftsman-frame cursor-target" data-fig="C.02">
+          <img src="https://images.unsplash.com/photo-1578209143563-177db741ac0c?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Detail inside the NOIR CUTS studio" class="grayscale-img">
+          <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+          <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+        </div>
+        <h3 class="craftsman-name">Chidi Eze</h3>
+        <p class="craftsman-role">Senior Barber — Razor Work</p>
+        <p class="font-mono text-[11px] text-graphite mt-2">8 YRS ON THE FLOOR</p>
+      </div>
+
+      <div class="craftsman reveal lg:mt-0">
+        <div class="craftsman-frame cursor-target" data-fig="C.03">
+          <img src="https://images.unsplash.com/photo-1686671805337-7d8aa64b965f?fm=jpg&q=80&w=900&auto=format&fit=crop&crop=top" alt="Portrait detail of barber craftsmanship" class="grayscale-img">
+          <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+          <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+        </div>
+        <h3 class="craftsman-name">Segun Alade</h3>
+        <p class="craftsman-role">Barber — Beard Architecture</p>
+        <p class="font-mono text-[11px] text-graphite mt-2">6 YRS ON THE FLOOR</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 — INSIDE THE STUDIO ================= -->
+<section id="studio" class="relative bg-ink section-pad overflow-hidden border-y border-paper/10">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+    <div class="flex items-center gap-4 mb-14 reveal">
+      <span class="fig-tag">FIG. 04</span>
+      <span class="fig-rule"></span>
+      <span class="font-mono text-[11px] tracking-[0.25em] text-graphite">INSIDE THE STUDIO</span>
+    </div>
+
+    <div class="bento-grid reveal">
+
+      <div class="bento-tile bento-a cursor-target" data-fig="04.1" data-parallax="18">
+        <img src="https://images.unsplash.com/photo-1578209143563-177db741ac0c?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="Wide view of the studio floor, chairs and mirrors" class="grayscale-img">
+        <span class="corner corner-tl"></span><span class="corner corner-br"></span>
+        <p class="bento-caption">The Floor — Six Chairs, One Standard</p>
+      </div>
+
+      <div class="bento-tile bento-b is-quote">
+        <p class="pull-quote">“The first time in three years someone got my beard line right without me pointing at a photo on my phone.”</p>
+        <p class="pull-attr">— Adebayo O., Client since 2022</p>
+      </div>
+
+      <div class="bento-tile bento-c cursor-target" data-fig="04.2" data-parallax="-14">
+        <img src="https://images.unsplash.com/photo-1686671805337-7d8aa64b965f?fm=jpg&q=80&w=1000&auto=format&fit=crop" alt="Close detail of precision haircutting" class="grayscale-img">
+        <span class="corner corner-tl"></span><span class="corner corner-br"></span>
+        <p class="bento-caption">Detail — The Line</p>
+      </div>
+
+      <div class="bento-tile bento-d is-stat">
+        <span class="stat-num">5,000<span class="text-blue">+</span></span>
+        <span class="stat-label">Gentlemen Measured Since 2016</span>
+      </div>
+
+      <div class="bento-tile bento-e cursor-target" data-fig="04.3" data-parallax="10">
+        <img src="https://images.unsplash.com/photo-1686671805337-7d8aa64b965f?fm=jpg&q=80&w=1000&auto=format&fit=crop&crop=top" alt="Studio interior detail, low light" class="grayscale-img">
+        <span class="corner corner-tl"></span><span class="corner corner-br"></span>
+        <p class="bento-caption">Private Lounge — Royal Package</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 — SIGNATURE LOOKS ================= -->
+<section id="looks" class="relative bg-paper text-ink section-pad overflow-hidden">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-14 reveal">
+      <div>
+        <div class="flex items-center gap-4 mb-6">
+          <span class="fig-tag is-dark">FIG. 05</span>
+          <span class="fig-rule is-dark"></span>
+          <span class="font-mono text-[11px] tracking-[0.25em] text-graphite">SIGNATURE LOOKS</span>
+        </div>
+        <h2 class="section-title">A Working Lookbook.</h2>
+      </div>
+      <div class="flex gap-3">
+        <button id="looks-prev" aria-label="Previous look" class="scroll-btn">←</button>
+        <button id="looks-next" aria-label="Next look" class="scroll-btn">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="looks-track" class="looks-track reveal">
+
+    <div class="look-card">
+      <span class="look-index">LOOK 01</span>
+      <p class="look-name">The Executive Fade</p>
+      <p class="look-tag">Skin fade / textured crown / boardroom hold</p>
+    </div>
+
+    <div class="look-card is-photo cursor-target" data-fig="L.02">
+      <img src="https://images.unsplash.com/photo-1686671805337-7d8aa64b965f?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Sharp precision haircut on a client" class="grayscale-img">
+      <span class="corner corner-tl"></span><span class="corner corner-br"></span>
+      <p class="look-caption">LOOK 02 — The Low Taper</p>
+    </div>
+
+    <div class="look-card">
+      <span class="look-index">LOOK 03</span>
+      <p class="look-name">The Full Beard Line</p>
+      <p class="look-tag">Sculpted contour / straight-razor edge</p>
+    </div>
+
+    <div class="look-card is-photo cursor-target" data-fig="L.04">
+      <img src="https://images.unsplash.com/photo-1578209143563-177db741ac0c?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Barbershop chair set for a signature service" class="grayscale-img">
+      <span class="corner corner-tl"></span><span class="corner corner-br"></span>
+      <p class="look-caption">LOOK 04 — The Studio Set</p>
+    </div>
+
+    <div class="look-card">
+      <span class="look-index">LOOK 05</span>
+      <p class="look-name">The Clean Crop</p>
+      <p class="look-tag">Short back &amp; sides / matte finish</p>
+    </div>
+
+    <div class="look-card">
+      <span class="look-index">LOOK 06</span>
+      <p class="look-name">The Royal Standard</p>
+      <p class="look-tag">Full service, ninety minutes, unhurried</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= 06 — THE SPEC SHEET ================= -->
+<section id="spec-sheet" class="relative bg-ink section-pad overflow-hidden border-t border-paper/10">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+    <div class="flex items-center gap-4 mb-14 reveal">
+      <span class="fig-tag">FIG. 06</span>
+      <span class="fig-rule"></span>
+      <span class="font-mono text-[11px] tracking-[0.25em] text-graphite">THE SPEC SHEET</span>
+    </div>
+
+    <div class="reveal ledger">
+      <div class="ledger-head">
+        <span>SERVICE</span>
+        <span class="hidden sm:inline">SCOPE</span>
+        <span>RATE</span>
+      </div>
+
+      <div class="ledger-row">
+        <div>
+          <p class="ledger-service">Basic Cut</p>
+          <p class="ledger-note">Classic haircut · shape-up · steam finish</p>
+        </div>
+        <p class="ledger-scope hidden sm:block">15-min consult · single barber</p>
+        <p class="ledger-rate">₦15,000</p>
+      </div>
+
+      <div class="ledger-row is-featured">
+        <span class="ledger-flag">MOST BOOKED</span>
+        <div>
+          <p class="ledger-service text-blue">Signature Experience</p>
+          <p class="ledger-note">Fade or cut · beard line · hot towel · scalp massage</p>
+        </div>
+        <p class="ledger-scope hidden sm:block">60-min session · complimentary drink</p>
+        <p class="ledger-rate text-blue">₦28,000</p>
+      </div>
+
+      <div class="ledger-row">
+        <div>
+          <p class="ledger-service">Royal Package</p>
+          <p class="ledger-note">Full specification · straight-razor shave · facial hydration</p>
+        </div>
+        <p class="ledger-scope hidden sm:block">90-min session · private lounge</p>
+        <p class="ledger-rate">₦45,000</p>
+      </div>
+
+      <div class="ledger-foot">
+        <span>ALL RATES QUOTED IN NAIRA · SUBJECT TO CONSULT ON ARRIVAL</span>
+        <a href="#book" class="btn-primary is-small">Reserve a Slot</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 — BOOK YOUR CHAIR ================= -->
+<section id="book" class="relative bg-paper text-ink section-pad overflow-hidden">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-12 lg:gap-8">
+
+    <div class="lg:col-span-5">
+      <div class="flex items-center gap-4 mb-10 reveal">
+        <span class="fig-tag is-dark">FIG. 07</span>
+        <span class="fig-rule is-dark"></span>
+        <span class="font-mono text-[11px] tracking-[0.25em] text-graphite">BOOK YOUR CHAIR</span>
+      </div>
+      <h2 class="section-title reveal">Reserve<br>the Instrument.</h2>
+      <p class="reveal font-body text-[15px] leading-relaxed text-ink/80 max-w-sm mt-6">
+        Sessions are appointment-only and spaced to stay unhurried. WhatsApp is fastest; the form below reaches the same desk.
+      </p>
+
+      <a href="https://wa.me/2340000000000" target="_blank" rel="noopener" class="reveal whatsapp-btn">
+        <svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor"><path d="M16.02 3C9.4 3 4 8.4 4 15.02c0 2.4.7 4.65 1.9 6.53L4 29l7.65-1.86A11.98 11.98 0 0 0 16.02 27C22.64 27 28 21.6 28 15.02 28 8.4 22.64 3 16.02 3Zm0 21.9c-1.98 0-3.86-.55-5.47-1.5l-.39-.23-4.55 1.1 1.13-4.44-.25-.4a9.87 9.87 0 0 1-1.5-5.31c0-5.46 4.45-9.9 9.93-9.9 5.47 0 9.9 4.44 9.9 9.9 0 5.47-4.43 9.78-9.8 9.78Zm5.42-7.4c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.66.15-.2.3-.76.96-.93 1.16-.17.2-.34.22-.63.08-.3-.15-1.24-.46-2.36-1.46-.87-.78-1.46-1.74-1.63-2.03-.17-.3-.02-.46.13-.6.13-.14.3-.34.44-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.66-1.6-.9-2.18-.24-.58-.48-.5-.66-.5-.17-.01-.37-.01-.56-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.47 0 1.46 1.06 2.87 1.21 3.06.15.2 2.09 3.2 5.07 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.4.25-.7.25-1.29.17-1.4-.07-.13-.27-.2-.56-.34Z"/></svg>
+        <span>Chat on WhatsApp</span>
+      </a>
+
+      <dl class="reveal mt-10 space-y-5 font-mono text-xs">
+        <div class="flex justify-between border-b border-ink/10 pb-3">
+          <dt class="text-graphite tracking-widest">PHONE</dt>
+          <dd>+234 000 000 0000</dd>
+        </div>
+        <div class="flex justify-between border-b border-ink/10 pb-3">
+          <dt class="text-graphite tracking-widest">LOCATION</dt>
+          <dd class="text-right">14 Admiralty Way,<br>Lekki Phase 1, Lagos</dd>
+        </div>
+        <div class="flex justify-between">
+          <dt class="text-graphite tracking-widest">HOURS</dt>
+          <dd>TUE–SUN, 09:00–20:00</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="lg:col-span-7 reveal">
+      <div class="booking-panel">
+        <div class="coord-diagram">
+          <div class="coord-grid"></div>
+          <div class="coord-pin"><span class="pin-dot"></span></div>
+          <span class="coord-label coord-tl">6.4531° N</span>
+          <span class="coord-label coord-br">3.3958° E</span>
+        </div>
+
+        <form class="p-8 lg:p-10 space-y-6" onsubmit="event.preventDefault(); document.getElementById('form-note').classList.remove('hidden');">
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label for="name" class="form-label">Name</label>
+              <input id="name" name="name" type="text" required class="form-input" placeholder="Full name">
+            </div>
+            <div>
+              <label for="email" class="form-label">Email</label>
+              <input id="email" name="email" type="email" required class="form-input" placeholder="you@email.com">
+            </div>
+          </div>
+          <div>
+            <label for="service" class="form-label">Service</label>
+            <input id="service" name="service" type="text" class="form-input" placeholder="Signature Experience">
+          </div>
+          <div>
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" name="message" rows="3" required class="form-input resize-none" placeholder="Preferred day and time"></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full sm:w-auto">Send Request</button>
+          <p id="form-note" class="hidden font-mono text-[11px] text-blue pt-1">REQUEST LOGGED — WE REPLY WITHIN ONE BUSINESS DAY.</p>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-ink border-t border-paper/10 pt-16 pb-8">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-14 border-b border-paper/10">
+      <div>
+        <span class="font-display font-extrabold text-lg tracking-tight">NOIR CUTS</span>
+        <p class="font-mono text-[11px] text-graphite mt-3 leading-relaxed">
+          A BARBERING HOUSE.<br>LAGOS, NIGERIA.<br>APPOINTMENT-ONLY.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Index</h4>
+        <ul class="footer-links">
+          <li><a href="#philosophy">01 · Philosophy</a></li>
+          <li><a href="#anatomy">02 · Anatomy</a></li>
+          <li><a href="#craftsmen">03 · Craftsmen</a></li>
+          <li><a href="#studio">04 · Studio</a></li>
+          <li><a href="#looks">05 · Looks</a></li>
+          <li><a href="#spec-sheet">06 · Spec Sheet</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Hours</h4>
+        <ul class="footer-links">
+          <li>TUE–FRI · 09:00–20:00</li>
+          <li>SAT · 08:00–21:00</li>
+          <li>SUN · 10:00–18:00</li>
+          <li>MON · CLOSED</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Follow</h4>
+        <div class="flex gap-3 mt-1">
+          <a href="#" aria-label="Instagram" class="social-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok" class="social-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M14 3c.3 2 1.7 3.6 4 4v3c-1.4 0-2.8-.4-4-1.2v6.4A5.8 5.8 0 1 1 8.5 9.5c.4 0 .8 0 1.2.1v3.1a2.7 2.7 0 1 0 1.9 2.6V3H14Z"/></svg>
+          </a>
+          <a href="https://wa.me/2340000000000" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18Z" opacity=".2"/><path d="M12.02 3C7 3 3 7 3 12c0 1.7.5 3.3 1.3 4.7L3 21l4.5-1.2A9 9 0 1 0 12.02 3Z"/></svg>
+          </a>
+        </div>
+        <button id="back-to-top" class="back-to-top">
+          <span class="loader-cross small"></span>
+          <span class="font-mono text-[10px] tracking-widest">TOP</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-[10px] text-graphite tracking-widest">
+      <p>© 2026 NOIR CUTS STUDIO. ALL RIGHTS RESERVED.</p>
+      <p>14 ADMIRALTY WAY, LEKKI PHASE 1, LAGOS</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
