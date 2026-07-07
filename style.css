@@ -811,13 +811,15 @@ textarea:focus-visible {
    of the same aspect ratio, alignment and hover behavior as Look 2 / Look 4. */
 #looks-track .look-card:nth-child(1),
 #looks-track .look-card:nth-child(3),
-#looks-track .look-card:nth-child(5) {
+#looks-track .look-card:nth-child(5),
+#looks-track .look-card:nth-child(6) {
   position: relative;
   overflow: hidden;
 }
 #looks-track .look-card:nth-child(1)::before,
 #looks-track .look-card:nth-child(3)::before,
-#looks-track .look-card:nth-child(5)::before {
+#looks-track .look-card:nth-child(5)::before,
+#looks-track .look-card:nth-child(6)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -830,12 +832,14 @@ textarea:focus-visible {
 }
 #looks-track .look-card:nth-child(1):hover::before,
 #looks-track .look-card:nth-child(3):hover::before,
-#looks-track .look-card:nth-child(5):hover::before {
+#looks-track .look-card:nth-child(5):hover::before,
+#looks-track .look-card:nth-child(6):hover::before {
   transform: scale(1.06);
 }
 #looks-track .look-card:nth-child(1)::after,
 #looks-track .look-card:nth-child(3)::after,
-#looks-track .look-card:nth-child(5)::after {
+#looks-track .look-card:nth-child(5)::after,
+#looks-track .look-card:nth-child(6)::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -850,7 +854,10 @@ textarea:focus-visible {
 #looks-track .look-card:nth-child(3) .look-tag,
 #looks-track .look-card:nth-child(5) .look-index,
 #looks-track .look-card:nth-child(5) .look-name,
-#looks-track .look-card:nth-child(5) .look-tag {
+#looks-track .look-card:nth-child(5) .look-tag,
+#looks-track .look-card:nth-child(6) .look-index,
+#looks-track .look-card:nth-child(6) .look-name,
+#looks-track .look-card:nth-child(6) .look-tag {
   position: relative;
   z-index: 2;
 }
@@ -861,7 +868,10 @@ textarea:focus-visible {
   background-image: url('https://images.unsplash.com/photo-1654155427842-a4a249bf693e?fm=jpg&q=80&w=900&auto=format&fit=crop');
 }
 #looks-track .look-card:nth-child(5)::before {
-  background-image: url('https://images.unsplash.com/photo-1570158268183-d296b2892211?fm=jpg&q=80&w=900&auto=format&fit=crop');
+  background-image: url('https://images.unsplash.com/photo-1587064712555-6e206484699b?fm=jpg&q=80&w=900&auto=format&fit=crop');
+}
+#looks-track .look-card:nth-child(6)::before {
+  background-image: url('https://images.unsplash.com/photo-1524660988542-c440de9c0fde?fm=jpg&q=80&w=900&auto=format&fit=crop');
 }
 
 .look-index {
